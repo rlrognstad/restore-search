@@ -16,6 +16,11 @@ dependencies = [
     "tqdm>=4.66",
     "requests>=2.32",
     "truststore>=0.10",
+    "duckdb>=1.1",
+    "streamlit>=1.39",
+    "streamlit-folium>=0.23",
+    "folium>=0.17",
+    "altair>=5.4",
 ]
 
 [tool.uv]
