@@ -41,9 +41,40 @@ uv run scripts/03_geographic.py [--geometry]
 
 # 5. Sites planted per year + LDIS fail rate over time
 uv run scripts/04_temporal.py
+
+# 6. Intervention cohort (P4P sites with reported tree counts + survival)
+uv run scripts/05_intervention_subset.py
 ```
 
 Figures are written to `figures/`.
+
+## Search app (local)
+
+A Streamlit app for browsing the dataset by criteria — geography, time,
+host/registry, data integrity, and remote-sensing outcomes.
+
+```bash
+uv run streamlit run app.py
+```
+
+First run precomputes a project-level aggregate parquet
+(`data/derived/projects.parquet`, ~0.4 MB, ~3 s build). The app then
+queries the raw site parquet via DuckDB; only filtered rows are pulled
+into memory.
+
+Features:
+
+- **Toggle** between **Projects** (~6.3k, aggregated) and **Sites** (~1.29M).
+- **Filters**: country, project size, planting year, host, species bucket,
+  text search, LDIS thresholds (overall and per-indicator), NDVI Δ window,
+  post-planting forest loss, biomass gain.
+- **Views**: sortable table with CSV/GeoJSON export, clustered map of
+  project centroids, summary metrics + LDIS histogram, and a project
+  detail page (URL-addressable as `?project=<id>`).
+
+Note: the consolidated parquet contains **6,321 distinct projects** —
+the paper's headline 45,628 figure refers to a finer granularity that
+was not preserved during consolidation. Site count (1,289,068) matches.
 
 ## Layout
 
